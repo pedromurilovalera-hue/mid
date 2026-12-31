@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Central Familiar",
+    "slug": "central-familiar",
+    "version": "0.1.0",
+    "orientation": "default",
+    "scheme": "centralfamiliar",
+    "userInterfaceStyle": "automatic",
+    "web": { "output": "single" },
+    "plugins": ["expo-router"]
+  }
+}
