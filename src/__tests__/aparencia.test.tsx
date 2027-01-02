@@ -7,8 +7,8 @@ import { temas } from '@/theme/tokens';
 afterEach(() => jest.restoreAllMocks());
 
 test.each([
-  ['dark', temas.escuro],
-  ['light', temas.claro],
+  ['dark', temas.escuro.cores],
+  ['light', temas.claro.cores],
 ] as const)('usa as cores do tema quando o sistema está em %s', async (esquema, paleta) => {
   jest.spyOn(ReactNative, 'useColorScheme').mockReturnValue(esquema);
 

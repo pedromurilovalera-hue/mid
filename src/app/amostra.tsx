@@ -2,8 +2,9 @@ import { useState } from 'react';
 
 import { Botao } from '@/components/botao';
 import { Campo } from '@/components/campo';
-import { Cartao } from '@/components/cartao';
 import { Carregando, ErroAviso } from '@/components/estados';
+import { Linha } from '@/components/linha';
+import { Painel } from '@/components/painel';
 import { Secao } from '@/components/secao';
 import { Tela } from '@/components/tela';
 import { Texto } from '@/components/texto';
@@ -33,9 +34,11 @@ export default function Amostra() {
         <Botao titulo="Limpar" variante="secundario" aoTocar={() => mudarTitulo('')} />
         <Botao titulo="Desativado" aoTocar={conferir} desativado />
       </Secao>
-      <Secao titulo="Cartões">
-        <Cartao titulo="Cartão comum" detalhe="Para a maioria das informações" />
-        <Cartao titulo="Cartão de destaque" detalhe="Só para avisos importantes" tom="destaque" />
+      <Secao titulo="Lista">
+        <Painel>
+          <Linha area="notas" titulo="Item comum" detalhe="Para a maioria das informações" />
+          <Linha area="casa" titulo="Item com aviso" etiqueta="Em breve" />
+        </Painel>
       </Secao>
       <Secao titulo="Carregamento e erro">
         <Carregando mensagem="Carregando suas tarefas" />

@@ -15,6 +15,8 @@ Só entra em "Aprovado" o que foi confirmado pelo usuário.
 | 2026-12-31 | Organização pessoal antes do mural                                               |
 | 2026-12-31 | Assistente começa com regras no aparelho, em etapa futura                        |
 | 2026-12-31 | Sincronização e compartilhamento ficam para etapas futuras                       |
+| 2027-01-02 | Visual azul com paisagem em 3D no Início, que muda com a hora do dia             |
+| 2027-01-02 | Revisão das telas limitada à interface, sem funções novas                        |
 
 ## Escolhas técnicas da fundação
 
@@ -22,7 +24,14 @@ Só entra em "Aprovado" o que foi confirmado pelo usuário.
   O TypeScript 7 ainda não é aceito pela ferramenta de lint.
 - **ESLint 9.** É aceito pela configuração do Expo, mas já saiu do suporte oficial. Rever na próxima
   atualização do Expo.
-- **Letra do próprio sistema.** Carrega na hora e respeita a preferência da pessoa.
+- **Letra Onest.** Gratuita e incluída no aplicativo, então funciona sem internet. Se não carregar, o
+  aplicativo abre com a letra do sistema.
+- **Paisagem do Início.** Três imagens próprias, modeladas no Blender e guardadas em `assets/`.
+  Manhã das 5h às 12h, tarde até as 18h, noite no restante. O código da cena fica em `tools/paisagem/`.
+- **Cores por área.** Cada área tem uma cor e um ícone fixos. A cor nunca é a única informação.
+- **Marcar tarefas.** Funciona só enquanto o aplicativo está aberto, para avaliar o visual.
+- **Botão Adicionar.** Por enquanto só avisa que a função virá depois. Em telas baixas ou com letra
+  muito grande, deixa de flutuar para não cobrir a lista.
 - **Tema automático.** Segue o sistema. Uma escolha manual exige guardar a preferência, então fica
   para quando houver armazenamento.
 - **Limites de ampliação.** O texto comum cresce sem limite. Rótulos do menu param em 1,2x e títulos
@@ -57,5 +66,5 @@ preciso gerar um aplicativo próprio para testes.
 
 - Teste no Android do usuário
 - Saúde, documentos, metas e hábitos
-- Nome, logotipo e paleta finais
+- Nome e logotipo finais
 - Criptografia de ponta a ponta e regras para menores, antes de abrir a outras pessoas

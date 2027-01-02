@@ -1,8 +1,9 @@
 import { Tabs } from 'expo-router';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icone, type NomeIcone } from '@/components/icone';
+import { fontes } from '@/theme/tokens';
 import { useTema } from '@/theme/use-tema';
 
 const abas: { rota: string; titulo: string; icone: NomeIcone; iconeAtivo: NomeIcone }[] = [
@@ -20,7 +21,7 @@ const abas: { rota: string; titulo: string; icone: NomeIcone; iconeAtivo: NomeIc
 
 /** Cinco rótulos dividem a largura da tela: acima disso, eles seriam cortados. */
 const AMPLIACAO_MAXIMA_ROTULO = 1.2;
-const ALTURA_MENU = 64;
+const ALTURA_MENU = 72;
 /** “Organização” é o rótulo mais longo e precisa de mais largura em telas de 320 px. */
 const PROPORCAO_ABA_LONGA = 1.4;
 
@@ -32,7 +33,12 @@ export default function LayoutAbas() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarStyle: { height: ALTURA_MENU + margens.bottom, paddingTop: 4 },
+        tabBarStyle: {
+          height: ALTURA_MENU + margens.bottom,
+          paddingTop: 8,
+          backgroundColor: cores.superficie,
+          borderTopColor: cores.borda,
+        },
         tabBarLabelPosition: 'below-icon',
       }}
     >
@@ -45,11 +51,14 @@ export default function LayoutAbas() {
             tabBarAccessibilityLabel: titulo,
             tabBarItemStyle: { flex: rota === 'organizacao' ? PROPORCAO_ABA_LONGA : 1 },
             tabBarIcon: ({ focused }) => (
-              <Icone
-                nome={focused ? iconeAtivo : icone}
-                cor={focused ? 'primaria' : 'textoSuave'}
-              />
+              <View style={[estilos.icone, focused && { backgroundColor: cores.primariaSuave }]}>
+                <Icone
+                  nome={focused ? iconeAtivo : icone}
+                  cor={focused ? cores.primaria : cores.textoSuave}
+                />
+              </View>
             ),
+            tabBarIconStyle: estilos.caixaIcone,
             tabBarLabel: ({ focused }) => (
               <Text
                 numberOfLines={1}
@@ -72,6 +81,20 @@ export default function LayoutAbas() {
 }
 
 const estilos = StyleSheet.create({
-  rotulo: { fontSize: 11, lineHeight: 16, textAlign: 'center' },
-  rotuloAtivo: { fontWeight: '700' },
+  caixaIcone: { width: 52, height: 32 },
+  icone: {
+    width: 52,
+    height: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 16,
+  },
+  rotulo: {
+    fontFamily: fontes.media,
+    fontSize: 11.5,
+    lineHeight: 16,
+    marginTop: 3,
+    textAlign: 'center',
+  },
+  rotuloAtivo: { fontFamily: fontes.forte },
 });

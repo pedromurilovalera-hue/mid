@@ -2,8 +2,8 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { Botao } from '@/components/botao';
 import { Campo } from '@/components/campo';
-import { Cartao } from '@/components/cartao';
 import { Carregando, ErroAviso } from '@/components/estados';
+import { Linha } from '@/components/linha';
 
 describe('Botao', () => {
   test('avisa quando é tocado', async () => {
@@ -46,12 +46,14 @@ describe('Campo', () => {
   });
 });
 
-describe('Cartao', () => {
+describe('Linha', () => {
   test('só é botão quando tem uma ação', async () => {
-    await render(<Cartao titulo="Agenda" detalhe="1 compromisso" />);
+    await render(<Linha area="agenda" titulo="Agenda" detalhe="1 compromisso" />);
     expect(screen.queryByRole('button')).toBeNull();
 
-    await screen.rerender(<Cartao titulo="Agenda" detalhe="1 compromisso" aoTocar={jest.fn()} />);
+    await screen.rerender(
+      <Linha area="agenda" titulo="Agenda" detalhe="1 compromisso" aoTocar={jest.fn()} />,
+    );
     expect(screen.getByRole('button', { name: 'Agenda. 1 compromisso' })).toBeOnTheScreen();
   });
 });

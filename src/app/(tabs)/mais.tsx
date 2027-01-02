@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 
-import { Cartao } from '@/components/cartao';
+import { Linha } from '@/components/linha';
+import { Painel } from '@/components/painel';
 import { Secao } from '@/components/secao';
 import { Tela } from '@/components/tela';
 
@@ -10,22 +11,28 @@ export default function Mais() {
   return (
     <Tela titulo="Mais">
       <Secao titulo="Outras áreas">
-        <Cartao icone="home-outline" titulo="Casa" detalhe="Ainda não disponível" />
-        <Cartao icone="wallet-outline" titulo="Finanças" detalhe="Ainda não disponível" />
+        <Painel>
+          <Linha area="casa" titulo="Casa" etiqueta="Em breve" />
+          <Linha area="financas" titulo="Finanças" etiqueta="Em breve" />
+        </Painel>
       </Secao>
       <Secao titulo="Aplicativo">
-        <Cartao
-          icone="person-outline"
-          titulo="Perfil"
-          detalhe="Seu nome e a aparência do aplicativo"
-          aoTocar={() => router.push('/perfil')}
-        />
-        <Cartao
-          icone="color-palette-outline"
-          titulo="Amostra visual"
-          detalhe="Botões, campos e avisos, para avaliação"
-          aoTocar={() => router.push('/amostra')}
-        />
+        <Painel>
+          <Linha
+            area="agenda"
+            icone="person"
+            titulo="Perfil"
+            detalhe="Seu nome e a aparência"
+            aoTocar={() => router.push('/perfil')}
+          />
+          <Linha
+            area="notas"
+            icone="color-palette"
+            titulo="Amostra visual"
+            detalhe="Botões, campos e avisos"
+            aoTocar={() => router.push('/amostra')}
+          />
+        </Painel>
       </Secao>
     </Tela>
   );

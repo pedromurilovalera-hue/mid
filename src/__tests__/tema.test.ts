@@ -16,26 +16,30 @@ function contraste(a: string, b: string) {
   return (clara + 0.05) / (escura + 0.05);
 }
 
-const superficies: (keyof Paleta)[] = ['fundo', 'cartao', 'salvia', 'creme', 'destaque'];
 const paresDeTexto: [keyof Paleta, keyof Paleta][] = [
-  ...superficies.flatMap((fundo): [keyof Paleta, keyof Paleta][] => [
-    ['texto', fundo],
-    ['textoSuave', fundo],
-  ]),
-  ['primaria', 'fundo'],
-  ['primaria', 'cartao'],
-  ['sobrePrimaria', 'primaria'],
+  ['texto', 'fundo'],
+  ['texto', 'superficie'],
+  ['textoSuave', 'fundo'],
+  ['textoSuave', 'superficie'],
+  ['textoSuave', 'trilho'],
+  ['primaria', 'superficie'],
+  ['primaria', 'primariaSuave'],
+  ['sobreAcao', 'acao'],
   ['erro', 'erroFundo'],
   ['erro', 'fundo'],
 ];
 
-describe.each(Object.entries(temas))('tema %s', (_nome, paleta) => {
+describe.each(Object.entries(temas))('tema %s', (_nome, { cores: paleta, areas }) => {
   test.each(paresDeTexto)('texto %s é legível sobre %s', (texto, fundo) => {
     expect(contraste(paleta[texto], paleta[fundo])).toBeGreaterThanOrEqual(CONTRASTE_MINIMO_TEXTO);
   });
 
-  test('o contorno do campo é visível', () => {
-    expect(contraste(paleta.contornoCampo, paleta.cartao)).toBeGreaterThanOrEqual(
+  test.each(Object.entries(areas))('a cor da área %s é legível', (_area, { fundo, tinta }) => {
+    expect(contraste(tinta, fundo)).toBeGreaterThanOrEqual(CONTRASTE_MINIMO_TEXTO);
+  });
+
+  test.each(['contornoCampo', 'sucesso'] as const)('%s é visível', (cor) => {
+    expect(contraste(paleta[cor], paleta.superficie)).toBeGreaterThanOrEqual(
       CONTRASTE_MINIMO_CONTORNO,
     );
   });

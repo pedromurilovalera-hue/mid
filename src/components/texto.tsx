@@ -1,6 +1,6 @@
 import { StyleSheet, Text, type TextProps } from 'react-native';
 
-import type { Paleta } from '@/theme/tokens';
+import { fontes, type Paleta } from '@/theme/tokens';
 import { useTema } from '@/theme/use-tema';
 
 type Variante = 'titulo' | 'secao' | 'forte' | 'corpo' | 'apoio';
@@ -21,9 +21,9 @@ export function Texto({ variante = 'corpo', cor = 'texto', style, ...resto }: Pr
 }
 
 const estilos = StyleSheet.create({
-  titulo: { fontSize: 28, lineHeight: 34, fontWeight: '700' },
-  secao: { fontSize: 19, lineHeight: 26, fontWeight: '700' },
-  forte: { fontSize: 17, lineHeight: 24, fontWeight: '600' },
-  corpo: { fontSize: 17, lineHeight: 24 },
-  apoio: { fontSize: 15, lineHeight: 21 },
+  titulo: { fontFamily: fontes.forte, fontSize: 30, lineHeight: 36, letterSpacing: -1 },
+  secao: { fontFamily: fontes.forte, fontSize: 21, lineHeight: 27, letterSpacing: -0.4 },
+  forte: { fontFamily: fontes.semi, fontSize: 17, lineHeight: 23 },
+  corpo: { fontFamily: fontes.regular, fontSize: 17, lineHeight: 25 },
+  apoio: { fontFamily: fontes.regular, fontSize: 15, lineHeight: 21 },
 });

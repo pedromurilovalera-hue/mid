@@ -1,53 +1,72 @@
 import { Pressable, StyleSheet } from 'react-native';
 
-import { ALTURA_MINIMA_TOQUE, espaco, raio } from '@/theme/tokens';
+import { ALTURA_MINIMA_TOQUE, espaco } from '@/theme/tokens';
 import { useTema } from '@/theme/use-tema';
 
+import { Icone, type NomeIcone } from './icone';
 import { Texto } from './texto';
 
 type Props = {
   titulo: string;
   aoTocar: () => void;
   variante?: 'principal' | 'secundario';
+  icone?: NomeIcone;
   desativado?: boolean;
 };
 
-export function Botao({ titulo, aoTocar, variante = 'principal', desativado = false }: Props) {
+/** A borda de baixo dá volume; ao toque, o botão afunda. */
+export function Botao({
+  titulo,
+  aoTocar,
+  variante = 'principal',
+  icone,
+  desativado = false,
+}: Props) {
   const { cores } = useTema();
   const principal = variante === 'principal';
+  const corDoTexto = desativado ? 'textoSuave' : principal ? 'sobreAcao' : 'primaria';
+  const aparencia = desativado
+    ? { backgroundColor: cores.trilho, borderColor: cores.trilho }
+    : principal
+      ? { backgroundColor: cores.acao, borderColor: cores.acaoBorda }
+      : { backgroundColor: cores.superficie, borderColor: cores.contornoCampo };
 
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={titulo}
       disabled={desativado}
       onPress={aoTocar}
       style={({ pressed }) => [
         estilos.base,
-        {
-          backgroundColor: principal ? cores.primaria : 'transparent',
-          borderColor: cores.primaria,
-        },
+        aparencia,
+        !principal && !desativado && estilos.contorno,
         pressed && estilos.pressionado,
-        desativado && estilos.desativado,
       ]}
     >
-      <Texto variante="forte" cor={principal ? 'sobrePrimaria' : 'primaria'} style={estilos.titulo}>
+      {icone && <Icone nome={icone} cor={cores[corDoTexto]} />}
+      <Texto variante="forte" cor={corDoTexto} style={estilos.titulo}>
         {titulo}
       </Texto>
     </Pressable>
   );
 }
 
+const PROFUNDIDADE = 4;
+
 const estilos = StyleSheet.create({
   base: {
-    minHeight: ALTURA_MINIMA_TOQUE,
+    minHeight: ALTURA_MINIMA_TOQUE + PROFUNDIDADE,
+    flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'center',
+    gap: espaco.s,
     paddingHorizontal: espaco.l,
-    paddingVertical: espaco.s,
-    borderRadius: raio.m,
-    borderWidth: 1.5,
+    paddingVertical: 10,
+    borderRadius: 18,
+    borderBottomWidth: PROFUNDIDADE,
   },
-  titulo: { textAlign: 'center' },
-  pressionado: { opacity: 0.8 },
-  desativado: { opacity: 0.45 },
+  contorno: { borderWidth: 1.5, borderBottomWidth: PROFUNDIDADE },
+  titulo: { flexShrink: 1, textAlign: 'center' },
+  pressionado: { transform: [{ translateY: 2 }], opacity: 0.88 },
 });

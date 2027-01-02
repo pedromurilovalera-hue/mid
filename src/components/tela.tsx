@@ -2,9 +2,10 @@ import type { PropsWithChildren } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { espaco, LARGURA_MAXIMA_CONTEUDO } from '@/theme/tokens';
+import { espaco } from '@/theme/tokens';
 import { useTema } from '@/theme/use-tema';
 
+import { AvisoFicticio } from './aviso-ficticio';
 import { BotaoPerfil } from './botao-perfil';
 import { Texto } from './texto';
 
@@ -31,8 +32,8 @@ export function Tela({ titulo, ficticio = false, children }: Props) {
         {
           paddingTop: espaco.m + (titulo ? margens.top : 0),
           paddingBottom: espaco.xl + (titulo ? 0 : margens.bottom),
-          paddingLeft: espaco.m + margens.left,
-          paddingRight: espaco.m + margens.right,
+          paddingLeft: 20 + margens.left,
+          paddingRight: 20 + margens.right,
         },
       ]}
     >
@@ -48,23 +49,14 @@ export function Tela({ titulo, ficticio = false, children }: Props) {
           <BotaoPerfil />
         </View>
       )}
-      {ficticio && (
-        <Texto variante="apoio" cor="textoSuave">
-          Exemplo fictício. Nada aqui é real nem fica salvo.
-        </Texto>
-      )}
+      {ficticio && <AvisoFicticio />}
       {children}
     </ScrollView>
   );
 }
 
 const estilos = StyleSheet.create({
-  conteudo: {
-    width: '100%',
-    maxWidth: LARGURA_MAXIMA_CONTEUDO,
-    alignSelf: 'center',
-    gap: espaco.l,
-  },
+  conteudo: { gap: espaco.l },
   topo: { flexDirection: 'row', alignItems: 'center', gap: espaco.m },
   titulo: { flex: 1, minWidth: 0 },
 });

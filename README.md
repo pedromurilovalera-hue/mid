@@ -32,7 +32,7 @@ Para ver no navegador do computador, use `npm run web`.
 ## O que testar no celular
 
 1. Abra as cinco abas e confira se os nomes aparecem inteiros.
-2. Toque nos cartões do Início e no botão de perfil.
+2. No Início, marque e desmarque tarefas, toque em **Adicionar** e no botão de perfil.
 3. Em **Mais > Amostra visual**, teste o campo, os botões e o erro.
 4. Ative o tema escuro do Android.
 5. Aumente o tamanho da letra nas configurações do Android.
@@ -52,6 +52,7 @@ Para ver no navegador do computador, use `npm run web`.
 - `src/app/`: telas e navegação. Cada arquivo é uma rota.
 - `src/components/`: peças visuais reutilizáveis
 - `src/theme/`: cores, espaçamentos e tema claro/escuro
+- `assets/`: paisagens do Início, geradas pelo código em `tools/paisagem/`
 - `src/demo/`: conteúdo fictício
 - `src/__tests__/`: testes
 - `docs/decisoes.md`: decisões, limitações e pendências
