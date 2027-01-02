@@ -97,6 +97,7 @@ describe('Início', () => {
       await fireEvent.press(screen.getByRole('checkbox', { name: nome }));
     }
     expect(screen.getByText('Tudo pronto')).toBeOnTheScreen();
+    expect(screen.getByText(/A casa está acesa/)).toBeOnTheScreen();
   });
 
   test('o botão Adicionar explica que a função ainda não existe', async () => {

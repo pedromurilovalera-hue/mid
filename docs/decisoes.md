@@ -26,8 +26,14 @@ Só entra em "Aprovado" o que foi confirmado pelo usuário.
   atualização do Expo.
 - **Letra Onest.** Gratuita e incluída no aplicativo, então funciona sem internet. Se não carregar, o
   aplicativo abre com a letra do sistema.
-- **Paisagem do Início.** Três imagens próprias, modeladas no Blender e guardadas em `assets/`.
-  Manhã das 5h às 12h, tarde até as 18h, noite no restante. O código da cena fica em `tools/paisagem/`.
+- **O caminho de casa (proposta de identidade).** Cada tarefa feita acende uma lanterna no caminho; com
+  tudo feito, a casa se ilumina. A lista de tarefas repete o mesmo caminho. Com mais ou menos de quatro
+  tarefas, as lanternas mostram a proporção concluída.
+- **Símbolo.** Telhado vermelho com o caminho embaixo. É uma proposta, ainda sem aprovação.
+- **Paisagem.** Modelada no Blender em camadas (céu, montanhas, vale e luzes), em `assets/cena/`. Manhã
+  das 5h às 12h, tarde até as 18h, noite no restante. O código fica em `tools/paisagem/`.
+- **Movimento.** Nuvens, fumaça, estrelas e profundidade ao rolar. Nuvens, fumaça e estrelas param com
+  a tela fora de vista ou se a pessoa pediu menos movimento no sistema.
 - **Cores por área.** Cada área tem uma cor e um ícone fixos. A cor nunca é a única informação.
 - **Marcar tarefas.** Funciona só enquanto o aplicativo está aberto, para avaliar o visual.
 - **Botão Adicionar.** Por enquanto só avisa que a função virá depois. Em telas baixas ou com letra

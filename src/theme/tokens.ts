@@ -12,6 +12,7 @@ export type Paleta = {
   contornoCampo: string;
   trilho: string;
   sucesso: string;
+  telhado: string;
   erro: string;
   erroFundo: string;
 };
@@ -38,6 +39,7 @@ const claro: Tema = {
     contornoCampo: '#7C84AA',
     trilho: '#E4E8F8',
     sucesso: '#0E7F57',
+    telhado: '#C93F29',
     erro: '#A3261B',
     erroFundo: '#FDE7E3',
   },
@@ -68,6 +70,7 @@ const escuro: Tema = {
     contornoCampo: '#7F89BD',
     trilho: '#333D72',
     sucesso: '#45D39B',
+    telhado: '#FF8A73',
     erro: '#FFB3A7',
     erroFundo: '#4A1F2A',
   },

@@ -1,16 +1,18 @@
 import { useIsFocused } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Animated, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { Anel } from '@/components/anel';
 import { AvisoFicticio } from '@/components/aviso-ficticio';
 import { Botao } from '@/components/botao';
 import { BotaoPerfil } from '@/components/botao-perfil';
-import { cenaDoPeriodo, Paisagem } from '@/components/paisagem';
-import { Tarefa } from '@/components/tarefa';
+import { Caminho } from '@/components/caminho';
+import { cenaDoPeriodo } from '@/components/cenas';
+import { Marca } from '@/components/marca';
+import { Paisagem } from '@/components/paisagem';
 import { Texto } from '@/components/texto';
 import { destaqueDemo, feitasNoInicio, tarefasDemo } from '@/demo/conteudo';
+import { MOTOR_NATIVO } from '@/theme/movimento';
 import { dataPorExtenso, periodoDoDia } from '@/theme/periodo';
 import { fontes, raio } from '@/theme/tokens';
 import { useAgora } from '@/theme/use-agora';
@@ -34,6 +36,7 @@ export default function Inicio() {
   const botaoFlutua = height >= ALTURA_PARA_FLUTUAR && fontScale <= LETRA_MAXIMA_PARA_FLUTUAR;
   const emFoco = useIsFocused();
   const agora = useAgora();
+  const [rolagem] = useState(() => new Animated.Value(0));
   const [feitas, setFeitas] = useState(feitasNoInicio);
   const [avisoAdicionar, setAvisoAdicionar] = useState(false);
 
@@ -70,17 +73,40 @@ export default function Inicio() {
   return (
     <View style={[estilos.tela, { backgroundColor: cores.superficie }]}>
       {emFoco && <StatusBar style={periodo === 'manha' ? 'dark' : 'light'} />}
-      <ScrollView
+      <Animated.ScrollView
         style={{ backgroundColor: cena.topo }}
         contentContainerStyle={estilos.rolagem}
         bounces={false}
         overScrollMode="never"
+        scrollEventThrottle={16}
+        onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: rolagem } } }], {
+          useNativeDriver: MOTOR_NATIVO,
+        })}
       >
-        <Paisagem periodo={periodo}>
+        <Paisagem
+          periodo={periodo}
+          progresso={feitas.length / tarefasDemo.length}
+          rolagem={rolagem}
+          aVista={emFoco}
+        >
           <View style={estilos.topo}>
-            <Texto variante="forte" style={[estilos.data, corDaCena]}>
-              {dataPorExtenso(agora)}
-            </Texto>
+            <Marca corDoCaminho={cena.caminho} />
+            <View style={estilos.data}>
+              <Texto
+                variante="forte"
+                maxFontSizeMultiplier={AMPLIACAO_MAXIMA_DESTAQUE}
+                style={[estilos.nome, corDaCena]}
+              >
+                Central Familiar
+              </Texto>
+              <Texto
+                variante="apoio"
+                maxFontSizeMultiplier={AMPLIACAO_MAXIMA_DESTAQUE}
+                style={corDaCena}
+              >
+                {dataPorExtenso(agora)}
+              </Texto>
+            </View>
             <BotaoPerfil />
           </View>
           <Texto
@@ -95,26 +121,18 @@ export default function Inicio() {
 
         <View style={[estilos.folha, { backgroundColor: cores.superficie }]}>
           <View style={estilos.cabecalho}>
-            <View style={estilos.data}>
-              <Texto variante="secao">Para hoje</Texto>
-              <Texto variante="apoio" cor="textoSuave" accessibilityLiveRegion="polite">
-                {resumoDoDia(feitas.length, tarefasDemo.length)}
-              </Texto>
-            </View>
-            <Anel feitas={feitas.length} total={tarefasDemo.length} />
+            <Texto variante="secao" style={estilos.data}>
+              Para hoje
+            </Texto>
+            <Texto variante="apoio" cor="textoSuave" accessibilityLiveRegion="polite">
+              {resumoDoDia(feitas.length, tarefasDemo.length)}
+            </Texto>
           </View>
+          <Caminho tarefas={tarefasDemo} feitas={feitas} aoAlternar={alternar} />
           <AvisoFicticio />
-          {tarefasDemo.map((tarefa) => (
-            <Tarefa
-              key={tarefa.titulo}
-              tarefa={tarefa}
-              feita={feitas.includes(tarefa.titulo)}
-              aoAlternar={() => alternar(tarefa.titulo)}
-            />
-          ))}
           <View style={estilos.rodape}>{!botaoFlutua && adicionar}</View>
         </View>
-      </ScrollView>
+      </Animated.ScrollView>
 
       {botaoFlutua && adicionar}
     </View>
@@ -126,10 +144,11 @@ const ESPACO_DO_BOTAO = 92;
 const estilos = StyleSheet.create({
   tela: { flex: 1 },
   rolagem: { flexGrow: 1 },
-  topo: { flexDirection: 'row', alignItems: 'center', gap: 16 },
+  topo: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   data: { flex: 1 },
-  destaque: { fontSize: 46, lineHeight: 48, letterSpacing: -2, marginTop: 14 },
-  detalhe: { fontFamily: fontes.media, marginTop: 8 },
+  destaque: { fontSize: 42, lineHeight: 43, letterSpacing: -1.8, marginTop: 12 },
+  detalhe: { fontFamily: fontes.media, marginTop: 5 },
+  nome: { fontFamily: fontes.forte, lineHeight: 21, letterSpacing: -0.4 },
   folha: {
     flexGrow: 1,
     paddingHorizontal: 20,
@@ -137,7 +156,7 @@ const estilos = StyleSheet.create({
     borderTopLeftRadius: raio.folha,
     borderTopRightRadius: raio.folha,
   },
-  cabecalho: { flexDirection: 'row', alignItems: 'center', gap: 16, marginBottom: 6 },
+  cabecalho: { flexDirection: 'row', alignItems: 'center', gap: 16, marginBottom: 14 },
   rodape: { paddingTop: 12, minHeight: ESPACO_DO_BOTAO },
   adicionar: { alignItems: 'flex-end', gap: 10 },
   flutuante: { position: 'absolute', right: 16, bottom: 16, left: 16 },

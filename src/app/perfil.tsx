@@ -2,7 +2,6 @@ import { StyleSheet, View } from 'react-native';
 
 import { Icone } from '@/components/icone';
 import { Linha } from '@/components/linha';
-import { Painel } from '@/components/painel';
 import { Secao } from '@/components/secao';
 import { Tela } from '@/components/tela';
 import { Texto } from '@/components/texto';
@@ -23,25 +22,21 @@ export default function Perfil() {
         <Texto variante="secao">Pessoa Exemplo</Texto>
       </View>
       <Secao titulo="Aparência">
-        <Painel>
-          <Linha
-            area={escuro ? 'agenda' : 'casa'}
-            icone={escuro ? 'moon' : 'sunny'}
-            titulo={escuro ? 'Tema escuro' : 'Tema claro'}
-            detalhe="Acompanha a configuração do seu celular"
-          />
-        </Painel>
+        <Linha
+          area={escuro ? 'agenda' : 'casa'}
+          icone={escuro ? 'moon' : 'sunny'}
+          titulo={escuro ? 'Tema escuro' : 'Tema claro'}
+          detalhe="Acompanha a configuração do seu celular"
+        />
       </Secao>
       <Secao titulo="Seus dados">
-        <Painel>
-          <Linha
-            area="compras"
-            icone="download"
-            titulo="Cópia de segurança"
-            detalhe="Esta versão ainda não guarda nada"
-            etiqueta="Em breve"
-          />
-        </Painel>
+        <Linha
+          area="compras"
+          icone="download"
+          titulo="Cópia de segurança"
+          detalhe="Esta versão ainda não guarda nada"
+          etiqueta="Em breve"
+        />
       </Secao>
     </Tela>
   );

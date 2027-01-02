@@ -4,7 +4,6 @@ import { Botao } from '@/components/botao';
 import { Campo } from '@/components/campo';
 import { Carregando, ErroAviso } from '@/components/estados';
 import { Linha } from '@/components/linha';
-import { Painel } from '@/components/painel';
 import { Secao } from '@/components/secao';
 import { Tela } from '@/components/tela';
 import { Texto } from '@/components/texto';
@@ -35,10 +34,8 @@ export default function Amostra() {
         <Botao titulo="Desativado" aoTocar={conferir} desativado />
       </Secao>
       <Secao titulo="Lista">
-        <Painel>
-          <Linha area="notas" titulo="Item comum" detalhe="Para a maioria das informações" />
-          <Linha area="casa" titulo="Item com aviso" etiqueta="Em breve" />
-        </Painel>
+        <Linha area="notas" titulo="Item comum" detalhe="Para a maioria das informações" />
+        <Linha area="casa" titulo="Item com aviso" etiqueta="Em breve" />
       </Secao>
       <Secao titulo="Carregamento e erro">
         <Carregando mensagem="Carregando suas tarefas" />

@@ -28,8 +28,8 @@ export default function LayoutRaiz() {
     colors: {
       ...base.colors,
       primary: cores.primaria,
-      background: cores.fundo,
-      card: cores.fundo,
+      background: cores.superficie,
+      card: cores.superficie,
       text: cores.texto,
       border: cores.borda,
     },
